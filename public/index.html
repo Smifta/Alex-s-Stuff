@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Collection Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Data Collection Dashboard</h1>
+            <div class="header-actions">
+                <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+                <button id="clearBtn" class="btn btn-danger">Clear All</button>
+            </div>
+        </header>
+
+        <div class="status-indicator">
+            <span id="connectionStatus" class="status-dot disconnected"></span>
+            <span id="connectionText">Connecting...</span>
+            <span class="last-update">Last update: <span id="lastUpdate">Never</span></span>
+        </div>
+
+        <section class="summary-cards">
+            <div class="card total">
+                <div class="card-icon">📊</div>
+                <div class="card-content">
+                    <div class="card-value" id="totalJobs">0</div>
+                    <div class="card-label">Total Jobs</div>
+                </div>
+            </div>
+            <div class="card running">
+                <div class="card-icon">⚡</div>
+                <div class="card-content">
+                    <div class="card-value" id="runningJobs">0</div>
+                    <div class="card-label">Running</div>
+                </div>
+            </div>
+            <div class="card completed">
+                <div class="card-icon">✓</div>
+                <div class="card-content">
+                    <div class="card-value" id="completedJobs">0</div>
+                    <div class="card-label">Completed</div>
+                </div>
+            </div>
+            <div class="card failed">
+                <div class="card-icon">✗</div>
+                <div class="card-content">
+                    <div class="card-value" id="failedJobs">0</div>
+                    <div class="card-label">Failed</div>
+                </div>
+            </div>
+            <div class="card pending">
+                <div class="card-icon">⏳</div>
+                <div class="card-content">
+                    <div class="card-value" id="pendingJobs">0</div>
+                    <div class="card-label">Pending</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="jobs-section">
+            <h2>Collection Jobs</h2>
+            <div id="jobsList" class="jobs-list">
+                <div class="empty-state">
+                    <p>No collection jobs yet. Jobs will appear here when data collection starts.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="api-info">
+            <h3>API Endpoint</h3>
+            <p>Your data collection scripts can POST updates to:</p>
+            <code class="endpoint">POST http://localhost:3000/api/jobs</code>
+            <details>
+                <summary>Example payload</summary>
+                <pre>{
+  "id": "unique-job-id",
+  "name": "Collection Job Name",
+  "status": "running",
+  "progress": 45,
+  "message": "Processing item 45 of 100",
+  "startTime": "2025-12-30T10:00:00Z"
+}</pre>
+            </details>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
